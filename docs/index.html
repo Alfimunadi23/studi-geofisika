@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studi Geofisika</title>
+<meta name="claude:search" content="Laboratorium virtual geofisika dan geologi berbahasa Indonesia. Katalog simulasi interaktif metode aktif (seismik refraksi, seismik refleksi, geolistrik, polarisasi terinduksi, GPR, elektromagnetik), metode pasif (gravitasi, magnetik, magnetotellurik, potensial diri, mikrotremor HVSR, penentuan episenter gempa) dan geologi (sifat fisis batuan, jurus dan kemiringan, urutan peristiwa geologi), dilengkapi teori singkat bergambar dan lembar percobaan yang datanya bisa diunduh ke Excel beserta gambar grafiknya, plus alat ukur virtual, daftar alat dan bahan bergambar, dan kuis. Tampilan bergaya penampang geologi berwarna lapisan batuan dengan grafik ilmiah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/gaya.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+
+<nav><div class="wrap"><a href="#katalog"><i></i>Studi Geofisika</a><div class="scroll"><a href="#aktif">Metode aktif</a><a href="#pasif">Metode pasif</a><a href="#geologi">Geologi</a><a href="#kuis">Kuis</a></div></div></nav>
+
+<div id="home">
+<header class="band hero">
+ <div class="wrap lead">
+  <h1>Membaca bumi tanpa menggalinya</h1>
+  <p>Laboratorium virtual geofisika dan geologi: <strong>15 simulasi</strong> metode aktif, metode pasif, dan dasar geologi. Ubah model bawah permukaan, lalu amati data yang akan terukur di permukaan.</p>
+ </div>
+ <svg class="xsec" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Penampang geologi dengan survei seismik, geolistrik, dan gravitasi">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
+   <radialGradient id="ore" cx=".35" cy=".3"><stop offset="0" stop-color="#7b8590"/><stop offset="1" stop-color="#22272c"/></radialGradient>
+  </defs>
+  <rect width="1200" height="470" fill="url(#sky)"/>
+  <path d="M0 120 C150 70 260 95 380 120 L380 160 L0 160Z" fill="var(--s3)" opacity=".35"/>
+  <path d="M0 152 C200 132 380 166 600 152 S1000 124 1200 146 V470 H0Z" fill="var(--s0)"/>
+  <path d="M0 186 C250 172 450 198 600 192 S950 168 1200 184 V470 H0Z" fill="var(--s1)"/>
+  <path d="M0 256 C300 242 500 272 700 260 S1000 238 1200 254 V470 H0Z" fill="var(--s2)"/>
+  <path d="M0 326 C300 312 520 344 760 332 S1050 312 1200 326 V470 H0Z" fill="var(--s3)"/>
+  <path d="M0 398 C280 386 560 410 800 400 S1060 388 1200 396 V470 H0Z" fill="var(--s4)"/>
+  <path d="M0 330 C300 316 520 348 760 336 S1050 316 1200 330" fill="none" stroke="#5aa6e8" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M1010 146 L940 470" stroke="#1b1f22" stroke-width="3"/>
+  <ellipse cx="880" cy="372" rx="66" ry="30" fill="url(#ore)"/>
+  <path d="M760 96 C820 96 845 46 880 46 S940 96 1000 96" fill="none" stroke="var(--acc)" stroke-width="3"/>
+  <path d="M740 96 H1020" stroke="var(--ink)" stroke-width="1" opacity=".4"/>
+  <g fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="9 5"><path d="M210 148 L276 255 L412 258 L478 150"/><path d="M210 148 L262 255 L330 257 L382 153"/></g>
+  <path d="M200 148 l10 -22 l10 22z" fill="#1b1f22"/>
+  <g fill="#1b1f22"><path d="M372 156 l7 -13 l7 13z"/><path d="M420 155 l7 -13 l7 13z"/><path d="M468 154 l7 -13 l7 13z"/><path d="M516 153 l7 -13 l7 13z"/></g>
+  <g fill="none" stroke="var(--blue)" stroke-width="2" opacity=".9"><path d="M580 152 A80 70 0 0 0 740 152"/><path d="M580 152 A80 115 0 0 0 740 152"/><path d="M580 152 A80 34 0 0 0 740 152"/></g>
+  <g fill="#1b1f22"><rect x="577" y="132" width="6" height="22"/><rect x="630" y="132" width="6" height="22"/><rect x="684" y="130" width="6" height="22"/><rect x="737" y="128" width="6" height="22"/></g>
+  <text x="150" y="112" class="dk">sumber seismik → geofon</text>
+  <text x="586" y="118" class="dk">C₁ P₁ P₂ C₂</text>
+  <text x="820" y="34" class="dk">anomali gravitasi</text>
+  <text x="40" y="176">Tanah penutup</text>
+  <text x="40" y="228">Pasir lepas</text>
+  <text x="40" y="300">Lempung</text>
+  <text x="40" y="368">Batupasir (akuifer)</text>
+  <text x="40" y="440">Batuan dasar</text>
+  <text x="1022" y="300">Sesar</text>
+  <text x="836" y="424">Tubuh bijih</text>
+  <text x="300" y="352">muka air tanah</text>
+ </svg>
+</header>
+
+<section class="band cat" id="g-aktif"><div class="wrap"><div class="head"><h2>Metode aktif</h2><p>Sumber energi dibuat sendiri (palu, dinamit, arus listrik, gelombang radar, medan EM), lalu respons bumi direkam.</p></div><div class="list" id="l-aktif"></div></div></section>
+<section class="band cat alt" id="g-pasif"><div class="wrap"><div class="head"><h2>Metode pasif</h2><p>Mengukur medan atau getaran alami bumi: gravitasi, magnet, arus telurik, potensial listrik alami, mikrotremor, dan gempa.</p></div><div class="list" id="l-pasif"></div></div></section>
+<section class="band cat" id="g-geologi"><div class="wrap"><div class="head"><h2>Geologi</h2><p>Dasar untuk menafsirkan data geofisika: sifat fisis batuan, struktur, dan urutan kejadian.</p></div><div class="list" id="l-geologi"></div></div></section>
+</div>
+
+<section class="band lab" id="view" hidden><div class="wrap" id="vw"></div></section>
+
+<section class="band" id="kuisv" hidden><div class="wrap">
+ <div class="head"><h2>Uji pemahaman</h2><p>Soal dari semua simulasi. Jawab dulu, lalu buktikan dengan menggeser parameter di lab yang bersangkutan.</p></div>
+ <div class="score"><span>Skor</span><b id="qS"></b><button id="qR">Ulangi kuis</button></div>
+ <div class="quiz" id="qBox"></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span><b>Studi Geofisika</b> · laboratorium virtual untuk belajar</span><span>Model disederhanakan (1D atau benda geometri sederhana, tanpa derau) untuk tujuan pembelajaran.</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="js/inti.js"></script>
+<script src="js/metode.js"></script>
+<script src="js/teori.js"></script>
+<script src="js/percobaan.js"></script>
+<script src="js/alat-ukur.js"></script>
+<script src="js/alat-bahan.js"></script>
+<script src="js/lapangan.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
