@@ -1,5 +1,13 @@
 # Studi Geofisika
 
+### ▶ [Buka situs Studi Geofisika](https://alfimunadi23.github.io/studi-geofisika/)
+
+**https://alfimunadi23.github.io/studi-geofisika/** — langsung jalan di browser, tanpa instalasi.
+
+[![Tampilan beranda Studi Geofisika](docs/gambar/beranda.png)](https://alfimunadi23.github.io/studi-geofisika/)
+
+[![Adegan lapangan seismik refraksi](docs/gambar/lapangan.png)](https://alfimunadi23.github.io/studi-geofisika/#refraksi)
+
 Laboratorium virtual geofisika dan geologi berbahasa Indonesia, untuk pemula.
 
 - **15 simulasi interaktif**
@@ -55,6 +63,8 @@ Setelah mengubah file, buka `docs/index.html` di browser untuk melihat hasilnya.
 2. Buka **Settings → Pages**.
 3. Pilih **Source: Deploy from a branch**, **Branch: main**, folder **/docs**, lalu **Save**.
 4. Setelah 1–2 menit, situs aktif di `https://<nama-pengguna>.github.io/studi-geofisika/`.
+
+Jika Pages terlanjur diatur ke folder **/ (root)**, situs tetap terbuka: `index.html` di folder utama langsung mengarahkan pengunjung ke `docs/`.
 
 Di GitHub Pages semua fitur berjalan, kecuali tombol *Simpan ke server Java*. Tombol itu otomatis tersembunyi, dan data tetap bisa diunduh lewat Excel.
 
