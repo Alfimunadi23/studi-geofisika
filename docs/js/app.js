@@ -1,8 +1,8 @@
 /* Studi Geofisika · app.js
    Katalog, halaman metode, kuis, dan navigasi */
 /* ================= CATALOG ================= */
-['aktif','pasif','geologi'].forEach(g=>{$('l-'+g).innerHTML=M.filter(m=>m.g===g).map(m=>`<a href="#${m.id}"><i style="background:${m.c}"></i><div><b>${m.t}</b><span>${m.s}</span></div><em>Buka →</em></a>`).join('')});
-const GN={aktif:'Metode aktif',pasif:'Metode pasif',geologi:'Geologi'};
+['aktif','pasif','lanjut','geologi'].forEach(g=>{$('l-'+g).innerHTML=M.filter(m=>m.g===g).map(m=>`<a href="#${m.id}"><i style="background:${m.c}"></i><div><b>${m.t}</b><span>${m.s}</span></div><em>Buka →</em></a>`).join('')});
+const GN={aktif:'Metode aktif',pasif:'Metode pasif',lanjut:'Sumur dan pengolahan data',geologi:'Geologi'};
 
 /* ================= MODULE VIEW ================= */
 let cur=null,cst={};
@@ -10,9 +10,9 @@ function fmtP(p,v){return (p.log?g3(v):f(v,p.d||0))+(p.u?' '+p.u:'')}
 function show(m){
  cur=m;cst={log:store.get('log-'+m.id,[])};const P=Object.assign({},Object.fromEntries(m.p.map(p=>[p.k,p.v])),store.get('m-'+m.id,{}));m.P=P;
  const i=M.indexOf(m),pv=M[i-1],nx=M[i+1];
- const chips=['aktif','pasif','geologi'].map(g=>`<span>${GN[g]}</span>`+M.filter(x=>x.g===g).map(x=>`<a href="#${x.id}" class="${x===m?'on':''}">${x.t.split(' (')[0].split(':')[0]}</a>`).join('')).join('');
+ const chips=['aktif','pasif','lanjut','geologi'].map(g=>`<span>${GN[g]}</span>`+M.filter(x=>x.g===g).map(x=>`<a href="#${x.id}" class="${x===m?'on':''}">${x.t.split(' (')[0].split(':')[0]}</a>`).join('')).join('');
  const ctl=m.p.filter(p=>!p.hide).map(p=>p.opts?`<p style="margin:0;font-weight:600">${p.l}</p><div class="tg" data-k="${p.k}">${p.opts.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>`:`<label for="p-${p.k}">${p.l} <span id="o-${p.k}"></span></label><input type="range" id="p-${p.k}" min="${p.log?Math.log10(p.min):p.min}" max="${p.log?Math.log10(p.max):p.max}" step="${p.log?.01:p.st}">`).join('');
- $('vw').innerHTML=`<div class="chips scroll">${chips}</div><div class="head"><div><span class="grp">${GN[m.g]}</span><h2>${m.h}</h2></div><p>${m.d}</p></div><div class="jump"><button data-to="sim">Simulasi</button><button data-to="teori">Teori dan ilustrasi</button><button data-to="alat">Alat dan bahan</button><button data-to="prak">Lembar percobaan</button></div><div id="sim">`+(SCN[m.id]&&!m.custom?scFig(m):'')+
+ $('vw').innerHTML=`<div class="chips scroll">${chips}</div><div class="head"><div><span class="grp">${GN[m.g]}</span><h2>${m.h}</h2></div><p>${m.d}</p></div><div class="jump"><button data-to="sim">Simulasi</button><button data-to="teori">Teori dan ilustrasi</button><button data-to="alat">Alat dan bahan</button><button data-to="prosedur">Prosedur dan data</button><button data-to="prak">Lembar percobaan</button></div><div id="sim">`+(SCN[m.id]&&!m.custom?scFig(m):'')+
  (m.custom?`<div class="ctl">${ctl}</div><div id="cu"></div>`:`<div class="grid"><figure class="fig"><div id="F"></div><figcaption>${m.fc}</figcaption></figure><figure class="mod"><div id="Mo"></div><figcaption>${m.mc}</figcaption></figure><div class="ctl">${m.pre?`<div class="pre" id="pre">${m.pre.map((p,j)=>`<button data-j="${j}">${p.n}</button>`).join('')}</div>`:''}${ctl}${m.act?`<div class="tg" id="act">${m.act.map((a,j)=>`<button data-j="${j}">${a.n}</button>`).join('')}</div>`:''}${msPanel(m)}<div class="out" id="out"></div></div><div class="thy"><h3>Persamaan yang dipakai</h3>${m.eq.map(e=>`<div class="eq">${e}</div>`).join('')}<p>${m.note}</p></div></div>`)+'</div>'+extra(m)+
  `<div class="pn">${pv?`<a href="#${pv.id}">← ${pv.t}</a>`:'<a href="#katalog">← Katalog</a>'}${nx?`<a href="#${nx.id}">${nx.t} →</a>`:'<a href="#kuis">Kuis →</a>'}</div>`;
  m.p.forEach(p=>{if(p.hide)return;if(p.opts){$('vw').querySelector(`.tg[data-k="${p.k}"]`).addEventListener('click',e=>{const b=e.target.closest('button');if(b){P[p.k]=+b.dataset.j;upd()}})}else $('p-'+p.k).addEventListener('input',e=>{const v=+e.target.value;P[p.k]=p.log?+(10**v).toPrecision(3):v;upd(p.k)})});
@@ -32,6 +32,9 @@ function upd(k){
 
 /* ================= QUIZ ================= */
 const Q=[
+ {q:'Pada spektrometri gamma, bila waktu cacah dinaikkan empat kali, galat relatif statistik cacah menjadi…',o:['empat kali lebih kecil','dua kali lebih kecil','tetap','dua kali lebih besar'],a:1,e:'Galat relatif = 1/√N; N naik empat kali sehingga galat turun menjadi setengahnya (IAEA 2013, pers. 6.4).'},
+ {q:'Pada log sumur, nilai sinar gamma (GR) yang tinggi umumnya menandakan…',o:['batupasir bersih','serpih atau lempung','batugamping murni','zona gas'],a:1,e:'Serpih dan lempung kaya K, Th, dan U, sehingga GR tinggi (Rider 2002, Bab 7).'},
+ {q:'Dalam inversi, RMS misfit yang jauh lebih kecil daripada galat data menandakan…',o:['model sempurna','model mencocokkan derau (overfitting)','data tidak berderau','redaman terlalu besar'],a:1,e:'Misfit yang wajar sebanding dengan galat data; lebih kecil dari itu berarti derau ikut dimodelkan (Parker 1994, §3.01).'},
  {q:'Pada kurva waktu tempuh refraksi, kemiringan segmen gelombang refraksi sama dengan…',o:['1/v₁','1/v₂','v₂/v₁','2h/v₁'],a:1,e:'Setelah jarak kritis, t = x/v₂ + tᵢ, jadi kemiringannya 1/v₂.'},
  {q:'Tujuan koreksi NMO pada data seismik refleksi adalah…',o:['menghilangkan gelombang langsung','meratakan hiperbola agar trace bisa di-stack','menambah frekuensi','menghitung densitas'],a:1,e:'NMO memindahkan setiap sampel ke waktu offset-nol t₀ sehingga pantulan sejajar dan dapat dijumlahkan.'},
  {q:'Dalam metode Wenner, memperbesar spasi elektroda a membuat…',o:['arus hanya mengalir di permukaan','arus menembus lebih dalam','ρₐ selalu turun','ρ₁ berubah'],a:1,e:'Kedalaman investigasi efektif sekitar 0,52a.'},
@@ -58,9 +61,10 @@ $('qR').addEventListener('click',()=>{ans={};quiz()});
 /* ================= ROUTER ================= */
 function route(){
  const h=location.hash.slice(1),m=M.find(x=>x.id===h);
- $('home').hidden=!!(m||h==='kuis');$('view').hidden=!m;$('kuisv').hidden=h!=='kuis';
+ $('home').hidden=!!(m||h==='kuis'||h==='pustaka');$('view').hidden=!m;$('kuisv').hidden=h!=='kuis';$('pustakav').hidden=h!=='pustaka';
  if(m){show(m);window.scrollTo(0,0)}
  else if(h==='kuis'){quiz();window.scrollTo(0,0)}
+ else if(h==='pustaka'){cur=null;$('pus').innerHTML=pustakaHTML();window.scrollTo(0,0)}
  else{cur=null;const g=$('g-'+h);if(g)g.scrollIntoView();else window.scrollTo(0,0)}
 }
 window.addEventListener('hashchange',route);route();

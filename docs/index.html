@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studi Geofisika</title>
-<meta name="claude:search" content="Laboratorium virtual geofisika dan geologi berbahasa Indonesia. Katalog simulasi interaktif metode aktif (seismik refraksi, seismik refleksi, geolistrik, polarisasi terinduksi, GPR, elektromagnetik), metode pasif (gravitasi, magnetik, magnetotellurik, potensial diri, mikrotremor HVSR, penentuan episenter gempa) dan geologi (sifat fisis batuan, jurus dan kemiringan, urutan peristiwa geologi), dilengkapi teori singkat bergambar dan lembar percobaan yang datanya bisa diunduh ke Excel beserta gambar grafiknya, plus alat ukur virtual, daftar alat dan bahan bergambar, dan kuis. Tampilan bergaya penampang geologi berwarna lapisan batuan dengan grafik ilmiah.">
+<meta name="claude:search" content="Laboratorium virtual geofisika dan geologi berbahasa Indonesia dengan 18 simulasi interaktif: metode aktif, metode pasif, radiometri, well logging, inversi data, dan dasar geologi. Setiap metode memuat adegan lapangan beranimasi, alat ukur virtual, teori bergambar, alat dan bahan, prosedur pengaturan alat dan data keluaran, lembar percobaan dengan unduhan Excel, serta rujukan bab dan halaman dari buku-buku geofisika seperti Telford, Reynolds, Blakely, Menke, dan Rider.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="css/gaya.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 </head>
 <body>
 
-<nav><div class="wrap"><a href="#katalog"><i></i>Studi Geofisika</a><div class="scroll"><a href="#aktif">Metode aktif</a><a href="#pasif">Metode pasif</a><a href="#geologi">Geologi</a><a href="#kuis">Kuis</a></div></div></nav>
+<nav><div class="wrap"><a href="#katalog"><i></i>Studi Geofisika</a><div class="scroll"><a href="#aktif">Metode aktif</a><a href="#pasif">Metode pasif</a><a href="#geologi">Geologi</a><a href="#lanjut">Sumur dan data</a><a href="#kuis">Kuis</a><a href="#pustaka">Pustaka</a></div></div></nav>
 
 <div id="home">
 <header class="band hero">
  <div class="wrap lead">
   <h1>Membaca bumi tanpa menggalinya</h1>
-  <p>Laboratorium virtual geofisika dan geologi: <strong>15 simulasi</strong> metode aktif, metode pasif, dan dasar geologi. Ubah model bawah permukaan, lalu amati data yang akan terukur di permukaan.</p>
+  <p>Laboratorium virtual geofisika dan geologi: <strong>18 simulasi</strong> metode aktif, metode pasif, log sumur, inversi data, dan dasar geologi, disusun berdasarkan buku-buku rujukan geofisika. Ubah model bawah permukaan, lalu amati data yang akan terukur di permukaan.</p>
  </div>
  <svg class="xsec" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Penampang geologi dengan survei seismik, geolistrik, dan gravitasi">
   <defs>
@@ -57,18 +57,20 @@
 
 <section class="band cat" id="g-aktif"><div class="wrap"><div class="head"><h2>Metode aktif</h2><p>Sumber energi dibuat sendiri (palu, dinamit, arus listrik, gelombang radar, medan EM), lalu respons bumi direkam.</p></div><div class="list" id="l-aktif"></div></div></section>
 <section class="band cat alt" id="g-pasif"><div class="wrap"><div class="head"><h2>Metode pasif</h2><p>Mengukur medan atau getaran alami bumi: gravitasi, magnet, arus telurik, potensial listrik alami, mikrotremor, dan gempa.</p></div><div class="list" id="l-pasif"></div></div></section>
+<section class="band cat alt" id="g-lanjut"><div class="wrap"><div class="head"><h2>Sumur dan pengolahan data</h2><p>Pengukuran di dalam lubang bor dan cara mengubah data menjadi model bawah permukaan.</p></div><div class="list" id="l-lanjut"></div></div></section>
 <section class="band cat" id="g-geologi"><div class="wrap"><div class="head"><h2>Geologi</h2><p>Dasar untuk menafsirkan data geofisika: sifat fisis batuan, struktur, dan urutan kejadian.</p></div><div class="list" id="l-geologi"></div></div></section>
 </div>
 
 <section class="band lab" id="view" hidden><div class="wrap" id="vw"></div></section>
 
+<section class="band" id="pustakav" hidden><div class="wrap" id="pus"></div></section>
 <section class="band" id="kuisv" hidden><div class="wrap">
  <div class="head"><h2>Uji pemahaman</h2><p>Soal dari semua simulasi. Jawab dulu, lalu buktikan dengan menggeser parameter di lab yang bersangkutan.</p></div>
  <div class="score"><span>Skor</span><b id="qS"></b><button id="qR">Ulangi kuis</button></div>
  <div class="quiz" id="qBox"></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><span><b>Studi Geofisika</b> · laboratorium virtual untuk belajar</span><span>Model disederhanakan (1D atau benda geometri sederhana, tanpa derau) untuk tujuan pembelajaran.</span></div></footer>
+<footer class="band"><div class="wrap"><span><b>Studi Geofisika</b> · laboratorium virtual untuk belajar</span><span><a href="#pustaka">Daftar pustaka</a> · Model disederhanakan (1D atau benda geometri sederhana, tanpa derau) untuk tujuan pembelajaran.</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="js/inti.js"></script>
@@ -78,6 +80,8 @@
 <script src="js/alat-ukur.js"></script>
 <script src="js/alat-bahan.js"></script>
 <script src="js/lapangan.js"></script>
+<script src="js/sumber.js"></script>
+<script src="js/metode-baru.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -156,3 +156,18 @@ svg.scn{display:block;width:100%;height:clamp(270px,36vw,420px);border:1px solid
 footer{background:#23272b;color:#d9ddd8}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:15px}
 footer b{font-family:Archivo,sans-serif;color:#fff}
+/* Prosedur, sumber, pustaka */
+.ph{margin:22px 0 8px;font-size:18px}
+.pg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+@media(max-width:820px){.pg2{grid-template-columns:minmax(0,1fr)}}
+.pl{margin:0;padding-left:22px}.pl li{margin:5px 0}
+.pf{color:var(--mut);font-size:15px;margin:6px 0}
+.tbw2{overflow-x:auto;border:1px solid var(--rule)}
+table.pt{border-collapse:collapse;width:100%;font-size:15px}
+table.pt th,table.pt td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+table.pt th{background:var(--pan);font-weight:600;font-size:14px}
+table.pt td:first-child{font-weight:600;min-width:9em}
+.src{margin:0;padding-left:22px;font-size:15px}.src li{margin:6px 0}.src.big li{margin:14px 0;font-size:16px}
+#pustakav .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:20px}
+#pustakav .head p{margin:0;color:var(--mut)}#pustakav .grp{display:block;font-size:15px;color:var(--acc);font-weight:600;margin-bottom:8px}
+@media(max-width:760px){#pustakav .head{grid-template-columns:minmax(0,1fr)}}
