@@ -19,7 +19,7 @@ Laboratorium virtual geofisika dan geologi berbahasa Indonesia, untuk pemula.
 - **Adegan lapangan beranimasi** dan **alat ukur virtual** dengan tombol Ukur
 - **Teori singkat bergambar**, **alat dan bahan**, dan **lembar percobaan** (unduh Excel dan PNG)
 - **Perangkat lunak pengolahan data** per metode (gratis/sumber terbuka dan komersial)
-- **Tema tampilan** otomatis, terang, atau gelap (tombol di menu atas)
+- **Tema tampilan** terang atau gelap (pilihan di menu atas)
 - **Kuis** 17 soal
 - **Daftar pustaka** dengan rujukan bab, persamaan, tabel, dan halaman
 

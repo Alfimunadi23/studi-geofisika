@@ -187,6 +187,9 @@ table.pt td:first-child{font-weight:600;min-width:9em}
 @media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.bl{position:static}.bl svg.scn{height:clamp(270px,62vw,420px);min-height:0}.gb{grid-template-areas:"ctl" "mod" "thy"}}
 .dg{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.dg.on{cursor:grabbing}
 .dh{display:block;margin-top:4px;color:var(--acc);font-weight:600}
-.tema{flex:none;min-height:36px;padding:6px 12px;font-size:14px;margin-left:10px;white-space:nowrap}
+.tema{flex:none;display:inline-flex;margin-left:12px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.tema button{min-height:34px;padding:5px 12px;font-size:14px;border:0;border-radius:0;background:transparent;color:var(--mu);cursor:pointer}
+.tema button+button{border-left:1px solid var(--rule)}
+.tema button.on{background:var(--ink);color:var(--bg);font-weight:600}
 @media(max-width:620px){.tema{position:absolute;right:max(5vw,16px);top:10px}}
 .lic{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;background:var(--s3);color:#fff;white-space:nowrap}.lic.km{background:var(--s4)}
