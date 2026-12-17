@@ -185,3 +185,5 @@ table.pt td:first-child{font-weight:600;min-width:9em}
 .sech{margin:8px 0 14px;font-size:20px}
 .gb{grid-template-areas:"mod ctl" "thy ctl"}
 @media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.bl{position:static}.bl svg.scn{height:clamp(270px,62vw,420px);min-height:0}.gb{grid-template-areas:"ctl" "mod" "thy"}}
+.dg{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.dg.on{cursor:grabbing}
+.dh{display:block;margin-top:4px;color:var(--acc);font-weight:600}

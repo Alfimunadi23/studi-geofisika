@@ -40,6 +40,7 @@ studi-geofisika/
 │       ├── lapangan.js      adegan lapangan dan animasi pengukuran
 │       ├── sumber.js        daftar pustaka, rujukan, dan prosedur tiap metode
 │       ├── metode-baru.js   radiometri, well logging, dan inversi
+│       ├── interaksi.js     ilustrasi lapangan yang dapat diseret
 │       └── app.js           katalog, halaman metode, kuis, navigasi
 ├── server/
 │   └── StudiGeofisika.java  server web Java (opsional)
@@ -61,6 +62,7 @@ studi-geofisika/
 | Soal kuis | `docs/js/app.js` (bagian `QUIZ`) |
 | Pengaturan alat, data keluaran, sumber | `docs/js/sumber.js` (`PROS`, `REF`, `PUSTAKA`) |
 | Radiometri, well logging, inversi | `docs/js/metode-baru.js` |
+| Interaksi seret pada ilustrasi lapangan | `docs/js/interaksi.js` |
 
 Setelah mengubah file, buka `docs/index.html` di browser untuk melihat hasilnya. Kalau halaman kosong, tekan F12 lalu buka tab *Console* untuk melihat baris yang salah.
 
