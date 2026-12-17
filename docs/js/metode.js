@@ -5,7 +5,7 @@ const M=[];
 
 /* --- Seismik refraksi --- */
 M.push({id:'refraksi',g:'aktif',c:'var(--s1)',t:'Seismik refraksi',s:'Kecepatan dan ketebalan lapisan dari waktu tiba pertama.',
-h:'Seismik refraksi: kemiringan kurva adalah kecepatan',d:'Model dua lapisan horizontal. Sumber di x = 0, geofon tiap 5 m sampai 150 m. Gelombang refraksi kritis menjalar di batas lapisan dan mendahului gelombang langsung setelah jarak silang.',
+h:'Seismik Refraksi: Analisis Waktu Tiba Pertama Model Dua Lapis',d:'Model dua lapisan horizontal. Sumber di x = 0, geofon tiap 5 m sampai 150 m. Gelombang refraksi kritis menjalar di batas lapisan dan mendahului gelombang langsung setelah jarak silang.',
 p:[{k:'v1',l:'Kecepatan lapisan 1, v₁',min:200,max:3000,st:50,v:600,u:'m/s'},{k:'v2',l:'Kecepatan lapisan 2, v₂',min:300,max:6000,st:50,v:2400,u:'m/s'},{k:'h',l:'Ketebalan lapisan 1, h',min:1,max:50,st:.5,v:12,u:'m',d:1},{k:'xr',l:'Geofon terpilih',min:5,max:150,st:5,v:80,u:'m'}],
 pre:[{n:'Tanah lapuk di atas batuan',v1:500,v2:3000,h:8},{n:'Muka air tanah',v1:400,v2:1500,h:5},{n:'Aluvium di atas granit',v1:1800,v2:5000,h:30}],
 fc:'Biru: gelombang langsung (kemiringan 1/v₁). Merah: refraksi (1/v₂); putus-putus menuju waktu potong tᵢ. Titik: waktu tiba pertama.',mc:'Jejak sinar ke geofon terpilih; sinar refraksi turun dengan sudut kritis.',
@@ -33,7 +33,7 @@ run(P,F,Mo){
 
 /* --- Seismik refleksi --- */
 M.push({id:'refleksi',g:'aktif',c:'var(--s2)',t:'Seismik refleksi',s:'Hiperbola waktu tempuh, kecepatan RMS, dan koreksi NMO.',
-h:'Seismik refleksi: hiperbola yang diratakan menjadi penampang',d:'Gather titik tengah bersama (CMP) di atas tiga reflektor horizontal. Setiap pantulan membentuk hiperbola; koreksi NMO meratakannya sehingga trace dapat dijumlahkan (stack).',
+h:'Seismik Refleksi: Hiperbola Waktu Tempuh dan Koreksi NMO',d:'Gather titik tengah bersama (CMP) di atas tiga reflektor horizontal. Setiap pantulan membentuk hiperbola; koreksi NMO meratakannya sehingga trace dapat dijumlahkan (stack).',
 p:[{k:'v1',l:'Kecepatan lapisan 1',min:1500,max:3000,st:50,v:1800,u:'m/s'},{k:'h1',l:'Tebal lapisan 1',min:100,max:800,st:10,v:400,u:'m'},{k:'v2',l:'Kecepatan lapisan 2',min:1800,max:4500,st:50,v:2600,u:'m/s'},{k:'h2',l:'Tebal lapisan 2',min:100,max:800,st:10,v:350,u:'m'},{k:'v3',l:'Kecepatan lapisan 3',min:2000,max:6000,st:50,v:3400,u:'m/s'},{k:'h3',l:'Tebal lapisan 3',min:100,max:1000,st:10,v:500,u:'m'},{k:'off',l:'Offset sinar yang digambar',min:0,max:2000,st:50,v:1200,u:'m'},{k:'nmo',l:'Koreksi NMO',opts:['Sebelum NMO','Sesudah NMO'],v:0}],
 pre:[{n:'Cekungan sedimen',v1:1800,h1:400,v2:2600,h2:350,v3:3400,h3:500},{n:'Reflektor dangkal',v1:1600,h1:150,v2:2000,h2:200,v3:2400,h3:250},{n:'Karbonat di bawah serpih',v1:2000,h1:600,v2:2400,h2:500,v3:5500,h3:400}],
 fc:'Waktu pantul (ke bawah) terhadap offset. Titik: trace tiap 100 m.',mc:'Penampang kedalaman: sumber dan penerima simetris terhadap titik tengah bersama.',
@@ -60,7 +60,7 @@ run(P,F,Mo){
 /* --- Geolistrik --- */
 const rhoa=(a,r1,r2,h)=>{const k=(r2-r1)/(r2+r1);let s=0,kn=1;for(let n=1;n<=600;n++){kn*=k;const u=2*n*h/a,t=kn*(1/Math.sqrt(1+u*u)-1/Math.sqrt(4+u*u));s+=t;if(n>5&&Math.abs(t)<1e-7*Math.abs(1+4*s))break}return r1*(1+4*s)};
 M.push({id:'resistivitas',g:'aktif',c:'var(--s3)',t:'Geolistrik resistivitas',s:'Sounding Wenner di atas bumi dua lapis.',
-h:'Geolistrik: spasi lebar, arus lebih dalam',d:'Konfigurasi Wenner di atas bumi dua lapis. Resistivitas semu ρₐ bergeser dari ρ₁ ke ρ₂ karena makin banyak arus yang menembus lapisan bawah.',
+h:'Geolistrik Resistivitas: Sounding Wenner Model Dua Lapis',d:'Konfigurasi Wenner di atas bumi dua lapis. Resistivitas semu ρₐ bergeser dari ρ₁ ke ρ₂ karena makin banyak arus yang menembus lapisan bawah.',
 p:[{k:'r1',l:'Resistivitas lapisan 1, ρ₁',min:1,max:5000,log:1,v:400,u:'Ωm'},{k:'r2',l:'Resistivitas lapisan 2, ρ₂',min:1,max:5000,log:1,v:15,u:'Ωm'},{k:'h',l:'Tebal lapisan 1, h',min:.5,max:40,st:.5,v:5,u:'m',d:1},{k:'a',l:'Spasi elektroda, a',min:1,max:1000,log:1,v:10,u:'m'}],
 pre:[{n:'Pasir kering di atas lempung',r1:400,r2:15,h:5},{n:'Intrusi air laut',r1:60,r2:2,h:10},{n:'Tanah di atas batuan beku',r1:60,r2:3000,h:4}],
 fc:'Kurva sounding log–log. Putus-putus: ρ₁ (biru) dan ρ₂ (merah).',mc:'Elektroda arus C₁, C₂ dan potensial P₁, P₂ berjarak a. Garis merah: kedalaman investigasi efektif.',
@@ -82,7 +82,7 @@ run(P,F,Mo){
 
 /* --- IP --- */
 M.push({id:'ip',g:'aktif',c:'var(--s4)',t:'Polarisasi terinduksi (IP)',s:'Peluruhan tegangan setelah arus dimatikan; chargeability.',
-h:'Polarisasi terinduksi: batuan yang "menyimpan" muatan',d:'Arus dialirkan bergantian (+, mati, −, mati). Butiran logam dan lempung terpolarisasi, sehingga setelah arus dimatikan tegangan tidak langsung nol tetapi meluruh.',
+h:'Polarisasi Terinduksi: Peluruhan Tegangan dan Chargeability',d:'Arus dialirkan bergantian (+, mati, −, mati). Butiran logam dan lempung terpolarisasi, sehingga setelah arus dimatikan tegangan tidak langsung nol tetapi meluruh.',
 p:[{k:'m',l:'Chargeability intrinsik, m',min:1,max:300,st:1,v:80,u:'mV/V'},{k:'tau',l:'Konstanta waktu, τ',min:.1,max:5,st:.1,v:1,u:'s',d:1},{k:'vp',l:'Tegangan primer, Vₚ',min:20,max:500,st:10,v:100,u:'mV'},{k:'tg',l:'Waktu ukur setelah arus mati',min:.05,max:1.95,st:.05,v:.45,u:'s',d:2}],
 pre:[{n:'Batuan tanpa mineral',m:5,tau:.3},{n:'Lempung',m:30,tau:.6},{n:'Sulfida tersebar',m:150,tau:2.5}],
 fc:'Gelombang tegangan selama satu siklus pengiriman 2 detik. Garis vertikal: jendela integrasi 0,45–1,1 s setelah arus dimatikan.',mc:'Zona mineralisasi tersebar; kerapatan butiran mengikuti chargeability.',
@@ -107,7 +107,7 @@ run(P,F,Mo){
 
 /* --- GPR --- */
 M.push({id:'gpr',g:'aktif',c:'var(--blue)',t:'Ground penetrating radar (GPR)',s:'Hiperbola difraksi pipa terkubur pada radargram.',
-h:'GPR: pipa terkubur muncul sebagai hiperbola',d:'Antena digeser sepanjang 10 m di atas pipa. Pantulan dari benda kecil membentuk hiperbola; lebarnya ditentukan kecepatan gelombang radar dalam tanah.',
+h:'Ground Penetrating Radar: Hiperbola Difraksi Objek Terkubur',d:'Antena digeser sepanjang 10 m di atas pipa. Pantulan dari benda kecil membentuk hiperbola; lebarnya ditentukan kecepatan gelombang radar dalam tanah.',
 p:[{k:'er',l:'Permitivitas relatif, εᵣ',min:1,max:81,st:.5,v:9,u:'',d:1},{k:'d',l:'Kedalaman pipa',min:.2,max:4,st:.1,v:1.2,u:'m',d:1},{k:'fr',l:'Frekuensi antena',min:100,max:1000,st:50,v:400,u:'MHz'},{k:'xa',l:'Posisi antena',min:0,max:10,st:.25,v:2.5,u:'m',d:2}],
 pre:[{n:'Pasir kering',er:4},{n:'Pasir jenuh air',er:25},{n:'Beton',er:7},{n:'Es',er:3.2}],
 fc:'Radargram sintetik (wavelet Ricker). Putih/hitam: polaritas amplitudo. Pita atas: gelombang langsung.',mc:'Antena di permukaan dan pipa pada kedalaman d.',
@@ -138,7 +138,7 @@ run(P,F,Mo){
 
 /* --- EM --- */
 M.push({id:'em',g:'aktif',c:'var(--s0)',t:'Elektromagnetik (EM)',s:'Kedalaman kulit: frekuensi dan resistivitas menentukan penetrasi.',
-h:'Elektromagnetik: frekuensi rendah menembus lebih dalam',d:'Medan EM dari pemancar melemah secara eksponensial di dalam bumi yang konduktif. Kedalaman kulit δ adalah kedalaman saat amplitudo tersisa 1/e (37%).',
+h:'Elektromagnetik: Kedalaman Kulit dan Atenuasi Medan',d:'Medan EM dari pemancar melemah secara eksponensial di dalam bumi yang konduktif. Kedalaman kulit δ adalah kedalaman saat amplitudo tersisa 1/e (37%).',
 p:[{k:'rho',l:'Resistivitas bumi, ρ',min:1,max:10000,log:1,v:100,u:'Ωm'},{k:'fq',l:'Frekuensi pemancar, f',min:10,max:100000,log:1,v:1000,u:'Hz'},{k:'zs',l:'Kedalaman sonde',min:1,max:20000,log:1,v:100,u:'m'}],
 pre:[{n:'Lempung konduktif',rho:5},{n:'Batupasir',rho:200},{n:'Granit',rho:5000}],
 fc:'Amplitudo relatif terhadap kedalaman untuk f/10, f, dan 10f.',mc:'Kolom: penetrasi medan untuk tiap frekuensi (gelap = sisa amplitudo kecil).',
@@ -156,7 +156,7 @@ run(P,F,Mo){
 
 /* --- Gravitasi --- */
 M.push({id:'gravitasi',g:'pasif',c:'var(--s4)',t:'Gravitasi',s:'Anomali bola terkubur; kedalaman dari setengah-lebar.',
-h:'Gravitasi: lebar anomali menunjukkan kedalaman',d:'Bola terkubur dengan kontras densitas Δρ. Bola yang lebih dalam menghasilkan anomali lebih lemah dan lebih lebar; setengah-lebarnya hanya bergantung pada kedalaman.',
+h:'Metode Gravitasi: Anomali Benda Bola Terkubur',d:'Bola terkubur dengan kontras densitas Δρ. Bola yang lebih dalam menghasilkan anomali lebih lemah dan lebih lebar; setengah-lebarnya hanya bergantung pada kedalaman.',
 p:[{k:'z',l:'Kedalaman pusat bola, z',min:10,max:200,st:1,v:60,u:'m'},{k:'R',l:'Jari-jari bola, R',min:2,max:100,st:1,v:25,u:'m'},{k:'dr',l:'Kontras densitas, Δρ',min:-2700,max:2000,st:50,v:1800,u:'kg/m³'},{k:'xs',l:'Posisi gravimeter',min:-300,max:300,st:10,v:0,u:'m'}],
 pre:[{n:'Tubuh bijih',z:60,R:25,dr:1800},{n:'Rongga gua kapur',z:20,R:8,dr:-2600},{n:'Kubah garam',z:180,R:95,dr:-450}],
 fc:'Anomali vertikal g<sub>z</sub> sepanjang lintasan. Garis vertikal: titik setengah-maksimum ±x½.',mc:'Skala horizontal dan vertikal sama.',
@@ -176,7 +176,7 @@ run(P,F,Mo){
 
 /* --- Magnetik --- */
 M.push({id:'magnetik',g:'pasif',c:'var(--acc)',t:'Magnetik',s:'Anomali dipol bola; pengaruh inklinasi di lintang rendah.',
-h:'Magnetik: bentuk anomali bergantung pada inklinasi',d:'Bola bersuseptibilitas χ termagnetisasi induksi oleh medan bumi F = 45.000 nT. Lintasan berarah selatan (kiri) ke utara (kanan). Di dekat ekuator magnetik, benda bermagnet justru memberi anomali rendah tepat di atasnya.',
+h:'Metode Magnetik: Anomali Dipol Induksi dan Pengaruh Inklinasi',d:'Bola bersuseptibilitas χ termagnetisasi induksi oleh medan bumi F = 45.000 nT. Lintasan berarah selatan (kiri) ke utara (kanan). Di sekitar ekuator magnetik, benda bersuseptibilitas positif menghasilkan anomali rendah tepat di atasnya.',
 p:[{k:'I',l:'Inklinasi medan, I',min:-90,max:90,st:1,v:-30,u:'°'},{k:'z',l:'Kedalaman pusat, z',min:10,max:200,st:1,v:50,u:'m'},{k:'R',l:'Jari-jari, R',min:2,max:100,st:1,v:20,u:'m'},{k:'chi',l:'Suseptibilitas, χ (SI)',min:.0001,max:1,log:1,v:.05,u:''},{k:'xs',l:'Posisi magnetometer',min:-300,max:300,st:10,v:0,u:'m'}],
 pre:[{n:'Ekuator magnetik (I = 0°)',I:0},{n:'Lintang rendah selatan (I = −30°)',I:-30},{n:'Kutub (I = 90°)',I:90},{n:'Dike basal kaya magnetit',chi:.1,z:40,R:18}],
 fc:'Anomali medan total ΔT sepanjang lintasan selatan–utara.',mc:'Panah: arah medan induksi (miring sebesar I terhadap horizontal).',
@@ -201,7 +201,7 @@ run(P,F,Mo){
 /* --- MT --- */
 const mt=(T,r,h)=>{const w=2*Math.PI/T,mu=4e-7*Math.PI,iw=C(0,w*mu);let Z=csq(C(0,w*mu*r[r.length-1]));for(let j=r.length-2;j>=0;j--){const zj=csq(C(0,w*mu*r[j])),k=csq(C(0,w*mu/r[j])),t=cth(C(k.r*h[j],k.i*h[j]));Z=cmu(zj,cdv(cad(Z,cmu(zj,t)),cad(zj,cmu(Z,t))))}return {ra:(Z.r*Z.r+Z.i*Z.i)/(w*mu),ph:deg(Math.atan2(Z.i,Z.r))}};
 M.push({id:'mt',g:'pasif',c:'var(--s2)',t:'Magnetotellurik (MT)',s:'Resistivitas semu dan fase dari medan EM alami.',
-h:'Magnetotellurik: periode panjang melihat lebih dalam',d:'Variasi medan magnet alami (badai matahari, petir) menginduksi arus telurik di bumi. Rasio E/H pada tiap periode memberi resistivitas semu dan fase untuk model tiga lapis.',
+h:'Magnetotelurik: Resistivitas Semu dan Fase Model Tiga Lapis',d:'Variasi medan magnet alami (aktivitas matahari dan petir) menginduksi arus telurik di dalam bumi. Rasio E/H pada tiap periode memberi resistivitas semu dan fase untuk model tiga lapis.',
 p:[{k:'r1',l:'ρ lapisan 1',min:1,max:10000,log:1,v:50,u:'Ωm'},{k:'h1',l:'Tebal lapisan 1',min:10,max:5000,log:1,v:300,u:'m'},{k:'r2',l:'ρ lapisan 2',min:1,max:10000,log:1,v:3,u:'Ωm'},{k:'h2',l:'Tebal lapisan 2',min:10,max:5000,log:1,v:700,u:'m'},{k:'r3',l:'ρ lapisan 3 (alas)',min:1,max:10000,log:1,v:200,u:'Ωm'},{k:'Ts',l:'Periode rekaman',min:.001,max:10000,log:1,v:1,u:'s'}],
 pre:[{n:'Panas bumi (clay cap)',r1:50,h1:300,r2:3,h2:700,r3:200},{n:'Cekungan sedimen',r1:20,h1:2000,r2:5,h2:1500,r3:1000},{n:'Ruang homogen',r1:100,r2:100,r3:100}],
 fc:'Resistivitas semu terhadap periode (log–log).',mc:'Fase impedansi. 45° = bumi homogen; >45° = makin konduktif ke bawah.',
@@ -218,7 +218,7 @@ run(P,F,Mo){
 
 /* --- SP --- */
 M.push({id:'sp',g:'pasif',c:'#e8d25a',t:'Potensial diri (SP)',s:'Anomali listrik alami dari tubuh sulfida terpolarisasi.',
-h:'Potensial diri: tubuh sulfida sebagai baterai alami',d:'Tubuh sulfida yang memotong muka air tanah teroksidasi di bagian atas dan tereduksi di bawah, sehingga terbentuk dipol listrik. Anomali negatif di permukaan, bergeser sesuai sudut polarisasi.',
+h:'Potensial Diri: Anomali Benda Bola Terpolarisasi',d:'Tubuh sulfida yang memotong muka air tanah teroksidasi di bagian atas dan tereduksi di bawah, sehingga terbentuk dipol listrik. Anomali negatif di permukaan, bergeser sesuai sudut polarisasi.',
 p:[{k:'z',l:'Kedalaman pusat, z',min:5,max:100,st:1,v:20,u:'m'},{k:'th',l:'Sudut polarisasi, θ',min:0,max:180,st:1,v:90,u:'°'},{k:'K',l:'Momen dipol, K',min:1000,max:1000000,log:1,v:100000,u:'mV·m²'},{k:'xs',l:'Posisi elektroda bergerak',min:-200,max:200,st:5,v:0,u:'m'}],
 pre:[{n:'Sulfida tegak (θ = 90°)',th:90,z:20},{n:'Sulfida miring (θ = 45°)',th:45,z:25},{n:'Grafit dalam',th:80,z:60,K:600000}],
 fc:'Potensial alami sepanjang lintasan (mV).',mc:'Bola terpolarisasi; panah dari kutub negatif (atas) ke positif.',
@@ -238,7 +238,7 @@ run(P,F,Mo){
 
 /* --- HVSR --- */
 M.push({id:'hvsr',g:'pasif',c:'var(--s1)',t:'Mikrotremor (HVSR)',s:'Frekuensi dominan tanah dan potensi resonansi bangunan.',
-h:'Mikrotremor: tanah lunak bergetar pada frekuensinya sendiri',d:'Getaran alami (angin, lalu lintas, ombak) direkam tiga komponen. Puncak rasio H/V mendekati frekuensi resonansi lapisan sedimen di atas batuan dasar, penting untuk mikrozonasi gempa.',
+h:'Mikrotremor HVSR: Frekuensi Resonansi Lapisan Sedimen',d:'Getaran ambien (angin, lalu lintas, gelombang laut) direkam dalam tiga komponen. Puncak rasio H/V mendekati frekuensi resonansi lapisan sedimen di atas batuan dasar, penting untuk mikrozonasi gempa.',
 p:[{k:'vs1',l:'Vs sedimen',min:80,max:800,st:10,v:180,u:'m/s'},{k:'H',l:'Tebal sedimen, H',min:2,max:200,st:1,v:30,u:'m'},{k:'vs2',l:'Vs batuan dasar',min:400,max:3000,st:50,v:1000,u:'m/s'},{k:'fs',l:'Frekuensi yang dianalisis',min:.1,max:31,log:1,v:1,u:'Hz'}],
 pre:[{n:'Endapan lunak tebal',vs1:150,H:100,vs2:800},{n:'Tanah sedang',vs1:300,H:20,vs2:1200},{n:'Batuan dekat permukaan',vs1:600,H:5,vs2:2000}],
 fc:'Fungsi transfer gelombang SH satu lapis (redaman 3%), pendekatan kurva H/V.',mc:'Lapisan sedimen di atas batuan dasar; tinggi gedung = jumlah lantai yang rawan beresonansi.',
@@ -260,7 +260,7 @@ run(P,F,Mo){
 /* --- Seismologi --- */
 const ST=[['A',70,70],['B',250,110],['C',150,260]],VPt=6,VSt=3.46;
 M.push({id:'seismologi',g:'pasif',c:'var(--blue)',t:'Seismologi: episenter',s:'Menentukan pusat gempa dari selisih waktu tiba S–P.',
-h:'Seismologi: tiga lingkaran menunjuk episenter',d:'Gelombang P lebih cepat dari S, sehingga selisih waktu tiba S–P sebanding dengan jarak. Tiga stasiun memberi tiga lingkaran; episenter ada di perpotongannya, tetapi hanya bila kecepatan yang dipakai benar.',
+h:'Seismologi: Penentuan Episenter dari Selisih Waktu S–P',d:'Gelombang P lebih cepat dari S, sehingga selisih waktu tiba S–P sebanding dengan jarak. Tiga stasiun memberi tiga lingkaran; episenter terletak pada perpotongannya apabila model kecepatan yang digunakan benar.',
 p:[{k:'vp',l:'Vp yang diasumsikan',min:5,max:7.5,st:.05,v:6.5,u:'km/s',d:2},{k:'vs',l:'Vs yang diasumsikan',min:2.8,max:4.3,st:.02,v:3.6,u:'km/s',d:2},{k:'sx',l:'Posisi stasiun portabel, X',min:0,max:300,st:5,v:150,u:'km'},{k:'sy',l:'Posisi stasiun portabel, Y',min:0,max:300,st:5,v:200,u:'km'},{k:'sh',l:'Episenter sebenarnya',opts:['Sembunyikan','Tampilkan'],v:0},{k:'ex',hide:1,v:180},{k:'ey',hide:1,v:150}],
 act:[{n:'Gempa baru',fn:P=>{P.ex=Math.round(40+Math.random()*220);P.ey=Math.round(40+Math.random()*220);P.sh=0}}],
 pre:[{n:'Kecepatan kerak benar (6,0 / 3,46)',vp:6,vs:3.46}],
@@ -290,7 +290,7 @@ const PR={rho:{n:'Densitas',u:'g/cm³',a:.8,b:10},vp:{n:'Kecepatan P',u:'km/s',a
 const RK=[['Tanah',{rho:[1.2,2.4],vp:[.1,.5],res:[8,1700]}],['Aluvium dan pasir',{rho:[1.7,2.3],vp:[.2,2],res:[10,800]}],['Air tanah',{vp:[1.45,1.53],res:[.05,1000]}],['Air laut',{vp:[1.45,1.53],res:[.3,.34]}],['Lempung / serpih',{rho:[1.63,2.6],vp:[1,2.5],res:[1,100],chi:[.06,18.6]}],['Batupasir',{rho:[1.61,2.76],vp:[1.4,4.5],res:[1,7.4e8],chi:[.001,21]}],['Batugamping',{rho:[1.93,2.9],vp:[1.7,7],res:[50,1e7],chi:[.01,25]}],['Garam (halit)',{rho:[2.1,2.6],vp:[4,5.5],res:[30,1e13]}],['Batubara (lignit–antrasit)',{res:[.001,2e5]}],['Granit',{rho:[2.5,2.81],vp:[4.6,6.2],res:[300,1.3e6],chi:[.01,50]}],['Basal',{rho:[2.7,3.3],vp:[5.5,6.5],res:[10,1.3e7],chi:[.5,182]}],['Gabro',{rho:[2.7,3.5],vp:[6.4,7],res:[1000,1e6],chi:[.8,76]}],['Pirit / bijih sulfida',{rho:[4.9,5.2],vp:[3.95,6.7],res:[2.9e-5,1.5],chi:[.05,5]}],['Magnetit',{rho:[4.9,5.2],res:[5e-5,5700],chi:[70,2e4]}],['Uraninit',{rho:[8,9.97]}]];
 const METH={rho:'Metode gravitasi memetakan kontras densitas: cekungan, intrusi, rongga, dan tubuh bijih.',vp:'Metode seismik mengandalkan kontras kecepatan dan impedansi akustik.',res:'Geolistrik, EM, dan MT memetakan resistivitas: air, lempung, dan mineral logam sangat konduktif.',chi:'Metode magnetik terutama melihat magnetit; batuan beku basa jauh lebih magnetik daripada sedimen.'};
 M.push({id:'batuan',g:'geologi',c:'var(--s2)',t:'Sifat fisis batuan',s:'Kisaran densitas, kecepatan, resistivitas, suseptibilitas.',
-h:'Sifat fisis batuan: kontras adalah kunci',d:'Metode geofisika hanya bisa "melihat" batuan yang sifat fisisnya berbeda dari sekitarnya. Pilih sifat untuk membandingkan kisaran umum tiap batuan.',
+h:'Sifat Fisis Batuan: Kisaran Nilai dan Kontras Target',d:'Metode geofisika hanya dapat membedakan batuan yang memiliki kontras sifat fisis terhadap batuan di sekitarnya. Pilih sifat fisis untuk membandingkan kisaran nilainya pada setiap jenis batuan.',
 p:[{k:'pr',l:'Sifat fisis',opts:['Densitas','Kecepatan P','Resistivitas','Suseptibilitas'],v:0}],
 custom(P,el){
  const key=['rho','vp','res','chi'][P.pr],o=PR[key],L=Math.log10,pos=v=>o.log?(L(v)-L(o.a))/(L(o.b)-L(o.a))*100:(v-o.a)/(o.b-o.a)*100;
@@ -301,7 +301,7 @@ custom(P,el){
 /* --- Geologi: jurus & kemiringan --- */
 const quad=a=>{a=((a%360)+360)%360;return a<=90?`N${f(a)}°E`:a<180?`S${f(180-a)}°E`:a<=270?`S${f(a-180)}°W`:`N${f(360-a)}°W`};
 M.push({id:'jurus',g:'geologi',c:'var(--s3)',t:'Jurus dan kemiringan',s:'Peta pola singkapan dan kemiringan semu pada penampang.',
-h:'Jurus dan kemiringan: penampang yang miring memperkecil sudut',d:'Lapisan miring digambar pada peta (permukaan datar) dan pada penampang A–A′. Kemiringan yang terlihat di penampang (kemiringan semu) selalu ≤ kemiringan sebenarnya, kecuali penampang tegak lurus jurus.',
+h:'Jurus dan Kemiringan: Kemiringan Sebenarnya dan Kemiringan Semu',d:'Lapisan miring digambar pada peta (permukaan datar) dan pada penampang A–A′. Kemiringan yang terlihat di penampang (kemiringan semu) selalu ≤ kemiringan sebenarnya, kecuali penampang tegak lurus jurus.',
 p:[{k:'st',l:'Jurus (azimut)',min:0,max:359,st:1,v:30,u:'°'},{k:'dp',l:'Kemiringan sebenarnya, δ',min:1,max:89,st:1,v:35,u:'°'},{k:'az',l:'Arah penampang A→A′',min:0,max:179,st:1,v:90,u:'°'},{k:'ck',l:'Arah kompas',min:0,max:359,st:1,v:0,u:'°'}],
 pre:[{n:'Penampang tegak lurus jurus',st:30,az:120},{n:'Penampang sejajar jurus',st:30,az:30},{n:'Lapisan landai',dp:10}],
 fc:'Peta: pita warna adalah singkapan lapisan pada permukaan datar. Simbol: garis jurus dengan tanda arah kemiringan.',mc:'Penampang sepanjang A–A′ dengan kemiringan semu α.',
@@ -331,7 +331,7 @@ run(P,F,Mo){
 const EV=[['A','Pengendapan batugamping (lapisan A)'],['B','Pengendapan lempung (lapisan B)'],['C','Pengendapan batupasir (lapisan C)'],['D','Intrusi dike andesit (D)'],['F','Sesar normal (F)'],['E','Erosi: bidang ketidakselarasan (E)'],['G','Pengendapan konglomerat (G)']];
 const SHUF=['D','G','A','F','C','E','B'];
 M.push({id:'urutan',g:'geologi',c:'var(--s0)',t:'Urutan peristiwa geologi',s:'Teka-teki penampang: superposisi dan potong-memotong.',
-h:'Urutan peristiwa: yang memotong selalu lebih muda',d:'Susun tujuh peristiwa dari yang paling tua. Gunakan hukum superposisi, hubungan potong-memotong, dan ketidakselarasan.',p:[],
+h:'Urutan Peristiwa Geologi: Penentuan Umur Relatif',d:'Susunlah tujuh peristiwa geologi dari yang tertua berdasarkan hukum superposisi, hubungan potong-memotong, dan ketidakselarasan.',p:[],
 custom(P,el,st){
  st.seq=st.seq||[];
  const sec=`<svg viewBox="0 0 600 300" style="display:block;width:100%;height:auto;border:1px solid var(--rule)" role="img" aria-label="Penampang geologi untuk teka-teki urutan">

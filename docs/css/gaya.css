@@ -103,11 +103,11 @@ button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tx h3{margin:18px 0 4px;font-size:17px}.tx h3:first-child{margin-top:0}.tx p{margin:0}.tx ol{margin:0;padding-left:22px}.tx li{margin:4px 0}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 26px}
 .tbw{max-height:440px;overflow:auto;border:1px solid var(--rule);margin-top:10px}
-#tb,#tl{border-collapse:collapse;width:100%;font-size:14px}
-#tb th,#tb td,#tl th,#tl td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
-#tb th,#tl th{position:sticky;top:0;background:var(--pan);font-weight:600;font-size:13px}
-#tb td,#tl td{font-family:"IBM Plex Mono",monospace;font-size:13px}
-#tb td:first-child,#tb th:first-child,#tl td:first-child,#tl th:first-child{text-align:left}
+#tb,#tl,#tm{border-collapse:collapse;width:100%;font-size:14px}
+#tb th,#tb td,#tl th,#tl td,#tm th,#tm td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+#tb th,#tl th,#tm th{position:sticky;top:0;background:var(--pan);font-weight:600;font-size:13px}
+#tb td,#tl td,#tm td{font-family:"IBM Plex Mono",monospace;font-size:13px}
+#tb td:first-child,#tb th:first-child,#tl td:first-child,#tl th:first-child,#tm td:first-child,#tm th:first-child{text-align:left}
 .msg{min-height:22px;margin:2px 0 0;font-size:15px;color:var(--mut)}
 .d-meas{fill:var(--bg);stroke:var(--ink);stroke-width:2}
 .ms{margin:4px 0 14px;padding:14px;border:1px solid var(--rule);background:var(--pan)}
@@ -171,3 +171,17 @@ table.pt td:first-child{font-weight:600;min-width:9em}
 #pustakav .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:20px}
 #pustakav .head p{margin:0;color:var(--mut)}#pustakav .grp{display:block;font-size:15px;color:var(--acc);font-weight:600;margin-bottom:8px}
 @media(max-width:760px){#pustakav .head{grid-template-columns:minmax(0,1fr)}}
+/* Meja ukur: ilustrasi kiri, data kanan */
+.lab .head h2{font-size:clamp(24px,2.8vw,36px)}
+.bench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:20px;align-items:start;margin-bottom:28px}
+.bl{margin:0;position:sticky;top:66px}
+.bl svg.scn{height:calc(100vh - 150px);max-height:660px;min-height:420px}
+.br{border:1px solid var(--rule);background:var(--pan);padding:14px;display:flex;flex-direction:column;gap:4px}
+.br .plot{height:210px}.br .lcd{min-height:0;padding:8px 12px}.br .tg{margin:4px 0 6px}.br .ctl label,.br label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}
+.br label span{font-family:"IBM Plex Mono",monospace;font-weight:500;white-space:nowrap}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}.bh b{font-family:Archivo,sans-serif;font-size:18px}#mn{color:var(--mut);font-size:14px}
+.fc{font-size:13px;color:var(--mut);margin:2px 0 6px}.bt{margin:4px 0 0;font-weight:600}
+.tm{max-height:170px;margin-top:4px;background:var(--bg)}
+.sech{margin:8px 0 14px;font-size:20px}
+.gb{grid-template-areas:"mod ctl" "thy ctl"}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.bl{position:static}.bl svg.scn{height:clamp(270px,62vw,420px);min-height:0}.gb{grid-template-areas:"ctl" "mod" "thy"}}
