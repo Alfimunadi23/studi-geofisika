@@ -18,6 +18,8 @@ Laboratorium virtual geofisika dan geologi berbahasa Indonesia, untuk pemula.
 - **Prosedur terstruktur** per metode: pengaturan alat → langkah akuisisi → data keluaran → pengolahan → interpretasi → sumber
 - **Adegan lapangan beranimasi** dan **alat ukur virtual** dengan tombol Ukur
 - **Teori singkat bergambar**, **alat dan bahan**, dan **lembar percobaan** (unduh Excel dan PNG)
+- **Perangkat lunak pengolahan data** per metode (gratis/sumber terbuka dan komersial)
+- **Tema tampilan** otomatis, terang, atau gelap (tombol di menu atas)
 - **Kuis** 17 soal
 - **Daftar pustaka** dengan rujukan bab, persamaan, tabel, dan halaman
 
@@ -60,7 +62,7 @@ studi-geofisika/
 | Daftar alat dan bahan beserta fungsinya | `docs/js/alat-bahan.js` |
 | Adegan lapangan dan animasi | `docs/js/lapangan.js` |
 | Soal kuis | `docs/js/app.js` (bagian `QUIZ`) |
-| Pengaturan alat, data keluaran, sumber | `docs/js/sumber.js` (`PROS`, `REF`, `PUSTAKA`) |
+| Pengaturan alat, data keluaran, sumber, perangkat lunak | `docs/js/sumber.js` (`PROS`, `REF`, `PUSTAKA`, `SW`) |
 | Radiometri, well logging, inversi | `docs/js/metode-baru.js` |
 | Interaksi seret pada ilustrasi lapangan | `docs/js/interaksi.js` |
 

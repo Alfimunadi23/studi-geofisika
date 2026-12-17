@@ -71,3 +71,11 @@ function route(){
 }
 window.addEventListener('hashchange',route);route();
 let rt,lw=0;const ro=new ResizeObserver(()=>{const w=$('vw').clientWidth;if(w===lw)return;lw=w;clearTimeout(rt);rt=setTimeout(()=>{if(cur&&!cur.custom)upd()},60)});ro.observe($('vw'));
+
+/* Tema tampilan: otomatis (mengikuti perangkat), terang, gelap */
+const TEMA=['auto','light','dark'],TL={auto:'Tema: otomatis',light:'Tema: terang',dark:'Tema: gelap'};
+let tema=store.get('tema','auto');
+function setTema(t){tema=TEMA.includes(t)?t:'auto';const r=document.documentElement;
+ if(tema==='auto'){if(r.dataset.sgset){r.removeAttribute('data-theme');delete r.dataset.sgset}}else{r.dataset.theme=tema;r.dataset.sgset='1'}
+ $('tema').textContent=TL[tema];store.set('tema',tema);if(cur&&!cur.custom)upd()}
+$('tema').addEventListener('click',()=>setTema(TEMA[(TEMA.indexOf(tema)+1)%3]));setTema(tema);

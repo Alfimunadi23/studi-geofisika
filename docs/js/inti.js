@@ -36,7 +36,7 @@ function plot(svg,o){
  });
  mp.forEach(q=>{if((o.logx&&q[0]<=0)||(o.logy&&q[1]<=0))return;s+=`<circle class="d-meas" cx="${sx(q[0])}" cy="${sy(q[1])}" r="4.5"/>`});
  s+='</g>';
- (o.mk||[]).forEach(k=>{if(k.x>=o.x[0]&&k.x<=o.x[1]){const X=sx(k.x),r=X>m.l+pw-80;s+=`<text class="mk-t" x="${X+(r?-5:5)}" y="${m.t-7}" text-anchor="${r?'end':'start'}">${k.t}</text>`}});
+ const pl=[];(o.mk||[]).forEach(k=>{if(k.x>=o.x[0]&&k.x<=o.x[1]){const X=sx(k.x),r=X>m.l+pw-80,row=pl.filter(q=>Math.abs(q-X)<k.t.length*7+12).length;pl.push(X);s+=`<text class="mk-t" x="${X+(r?-5:5)}" y="${row?m.t+14*row:m.t-7}" text-anchor="${r?'end':'start'}" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px">${k.t}</text>`}});
  s+=`<text x="${m.l+pw/2}" y="${H-6}" text-anchor="middle">${o.xl}</text><text transform="translate(14 ${m.t+ph/2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
