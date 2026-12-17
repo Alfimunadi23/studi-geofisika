@@ -20,7 +20,7 @@ Laboratorium virtual geofisika dan geologi berbahasa Indonesia, untuk pemula.
 - **Teori singkat bergambar**, **alat dan bahan**, dan **lembar percobaan** (unduh Excel dan PNG)
 - **Perangkat lunak pengolahan data** per metode (gratis/sumber terbuka dan komersial)
 - **Tema tampilan** terang atau gelap (pilihan di menu atas)
-- **Kuis** 17 soal
+- **Kuis per metode**: 5 soal di akhir setiap metode, dapat diunduh sebagai lembar PDF beserta kunci jawaban
 - **Daftar pustaka** dengan rujukan bab, persamaan, tabel, dan halaman
 
 Tampilan dibuat dengan HTML, CSS, dan JavaScript. Server opsional dibuat dengan Java.
@@ -30,7 +30,7 @@ Tampilan dibuat dengan HTML, CSS, dan JavaScript. Server opsional dibuat dengan 
 ```
 studi-geofisika/
 ├── docs/                    ← situs web (dipakai GitHub Pages dan server Java)
-│   ├── index.html           kerangka halaman: menu, beranda, katalog, kuis
+│   ├── index.html           kerangka halaman: menu, beranda, katalog
 │   ├── css/gaya.css         semua tampilan: warna, huruf, tata letak
 │   └── js/
 │       ├── inti.js          fungsi bantu dan pembuat grafik
@@ -43,7 +43,8 @@ studi-geofisika/
 │       ├── sumber.js        daftar pustaka, rujukan, dan prosedur tiap metode
 │       ├── metode-baru.js   radiometri, well logging, dan inversi
 │       ├── interaksi.js     ilustrasi lapangan yang dapat diseret
-│       └── app.js           katalog, halaman metode, kuis, navigasi
+│       ├── kuis.js          lembar kuis per metode dan pembuat PDF
+│       └── app.js           katalog, halaman metode, navigasi
 ├── server/
 │   └── StudiGeofisika.java  server web Java (opsional)
 ├── Dockerfile               untuk hosting server Java secara online
@@ -61,7 +62,7 @@ studi-geofisika/
 | Tujuan, langkah, pertanyaan praktikum, kolom tabel | `docs/js/percobaan.js` |
 | Daftar alat dan bahan beserta fungsinya | `docs/js/alat-bahan.js` |
 | Adegan lapangan dan animasi | `docs/js/lapangan.js` |
-| Soal kuis | `docs/js/app.js` (bagian `QUIZ`) |
+| Soal kuis per metode | `docs/js/kuis.js` (`KZ`; jawaban benar ditulis pertama) |
 | Pengaturan alat, data keluaran, sumber, perangkat lunak | `docs/js/sumber.js` (`PROS`, `REF`, `PUSTAKA`, `SW`) |
 | Radiometri, well logging, inversi | `docs/js/metode-baru.js` |
 | Interaksi seret pada ilustrasi lapangan | `docs/js/interaksi.js` |

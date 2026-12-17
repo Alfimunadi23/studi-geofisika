@@ -193,3 +193,19 @@ table.pt td:first-child{font-weight:600;min-width:9em}
 .tema button.on{background:var(--ink);color:var(--bg);font-weight:600}
 @media(max-width:620px){.tema{position:absolute;right:max(5vw,16px);top:10px}}
 .lic{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;background:var(--s3);color:#fff;white-space:nowrap}.lic.km{background:var(--s4)}
+
+/* lembar kuis */
+.kz-n{color:var(--mut);margin:0 0 14px;max-width:70ch}
+.kz-b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.lembar{background:#fff;color:#141414;max-width:820px;margin:0 auto;padding:48px 56px 40px;border:1px solid var(--rule);box-shadow:0 2px 14px rgb(0 0 0/.18);font-size:16px;line-height:1.5;color-scheme:light}
+.lembar header{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#555;border-bottom:1px solid #999;padding-bottom:6px;margin-bottom:22px}
+.lembar h3{font-size:24px;margin:0 0 18px;color:#141414}
+.lembar .isian{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:14px 12px;align-items:end;margin-bottom:16px}
+.lembar .isian i{border-bottom:1px solid #777;height:20px}
+.lembar .pt{font-style:italic;color:#333;margin:0 0 18px}
+.lembar>ol{padding-left:24px;margin:0}
+.lembar>ol>li{margin:0 0 18px}.lembar>ol>li>p{margin:0 0 6px;font-weight:600}
+.lembar .op{list-style:none;padding-left:8px;margin:0;display:grid;gap:3px}
+.lembar.kunci .op li[data-ok="1"]{color:#1a5e2a;font-weight:700}
+.lembar .pb{margin:6px 0 0;color:#1a5e2a;font-size:15px}
+@media(max-width:620px){.lembar{padding:28px 20px}.lembar .isian{grid-template-columns:auto 1fr}}
